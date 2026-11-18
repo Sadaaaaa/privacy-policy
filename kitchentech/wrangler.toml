@@ -1,0 +1,10 @@
+name = "kitchentech-site"
+compatibility_date = "2026-05-06"
+
+routes = [
+  { pattern = "kitchentech.work", custom_domain = true },
+  { pattern = "www.kitchentech.work", custom_domain = true }
+]
+
+[assets]
+directory = "./public"

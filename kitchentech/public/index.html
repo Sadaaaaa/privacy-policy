@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KitchenTech — independent software studio</title>
+<meta name="description" content="KitchenTech builds ASOMap and Miracle for the web, and Food Energy, Langsy and Notti for phones.">
+<meta property="og:title" content="KitchenTech">
+<meta property="og:description" content="Independent software studio behind ASOMap, Miracle, Food Energy, Langsy and Notti.">
+<meta name="theme-color" content="#F3F4F5">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ground:   #F3F4F5;  /* page */
+    --sheet:    #FFFFFF;  /* company band */
+    --ink:      #15171B;
+    --graphite: #454A52;
+    --steel:    #646A74;  /* AA on ground and sheet */
+    --rule:     #D8DBE0;
+    --cobalt:   #2342D0;  /* links and focus only */
+
+    --font: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --max-w: 1180px;
+    --gutter: clamp(20px, 5vw, 64px);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: var(--font);
+    background: var(--ground);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  ::selection { background: rgba(35, 66, 208, 0.16); }
+  :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap { max-width: var(--max-w); margin: 0 auto; padding-inline: var(--gutter); }
+
+  /* links that name a destination: underlined, cobalt, no decoration beyond that */
+  .link {
+    color: var(--cobalt);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: text-decoration-thickness 120ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .link:hover { text-decoration-thickness: 2px; }
+  }
+
+  /* ── top bar ─────────────────────────────────────────────────── */
+  .bar { border-bottom: 1px solid var(--rule); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; }
+  .wordmark { font-weight: 800; font-size: 19px; letter-spacing: -0.03em; text-decoration: none; }
+  .bar nav { display: flex; align-items: center; gap: clamp(14px, 3vw, 28px); font-size: 15px; }
+  .bar nav a { text-decoration: none; color: var(--graphite); }
+  @media (hover: hover) and (pointer: fine) { .bar nav a:hover { color: var(--ink); } }
+  .lang {
+    font: inherit; font-size: 14px; font-weight: 600; color: var(--ink);
+    background: none; border: 1px solid var(--rule); border-radius: 6px;
+    padding: 4px 9px; cursor: pointer;
+  }
+  @media (hover: hover) and (pointer: fine) { .lang:hover { border-color: var(--steel); } }
+
+  /* ── opening statement ───────────────────────────────────────── */
+  .intro { padding-block: clamp(64px, 11vw, 140px) clamp(48px, 7vw, 88px); }
+  .intro h1 {
+    font-size: clamp(42px, 7.2vw, 96px);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    max-width: 15ch;
+  }
+  .intro p {
+    margin-top: clamp(24px, 3vw, 36px);
+    max-width: 52ch;
+    font-size: clamp(18px, 1.6vw, 21px);
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+
+  /* ── product register ────────────────────────────────────────── */
+  .register { padding-bottom: clamp(64px, 9vw, 120px); }
+  .group + .group { margin-top: clamp(48px, 6vw, 80px); }
+  .group h2 {
+    font-size: 15px; font-weight: 600; letter-spacing: 0;
+    color: var(--steel);
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--ink);
+  }
+  .product {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1.05fr) minmax(0, 1.5fr) minmax(0, 0.85fr);
+    column-gap: clamp(20px, 3vw, 40px);
+    align-items: start;
+    padding-block: clamp(26px, 3.2vw, 40px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .product img { width: 64px; height: 64px; border-radius: 15px; box-shadow: 0 0 0 1px rgba(21, 23, 27, 0.06); }
+  .product h3 {
+    font-size: clamp(34px, 4.4vw, 58px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+  .product h3 a { text-decoration: none; }
+  .product .site { display: inline-block; margin-top: 14px; font-size: 16px; }
+  .product .what { color: var(--graphite); max-width: 46ch; padding-top: 4px; }
+  .facts { display: grid; gap: 12px; font-size: 15px; padding-top: 6px; }
+  .facts dt { color: var(--steel); }
+  .facts dd { color: var(--ink); }
+
+  @media (max-width: 900px) {
+    .product { grid-template-columns: 56px minmax(0, 1fr); row-gap: 16px; }
+    .product img { width: 56px; height: 56px; border-radius: 13px; }
+    .product .what, .product .facts { grid-column: 2; }
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 0; }
+  }
+  @media (max-width: 480px) {
+    .product { grid-template-columns: minmax(0, 1fr); }
+    .product .what, .product .facts { grid-column: 1; }
+  }
+
+  /* ── company ─────────────────────────────────────────────────── */
+  .company { background: var(--sheet); border-top: 1px solid var(--rule); padding-block: clamp(64px, 9vw, 112px); }
+  .company .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: clamp(32px, 6vw, 96px); }
+  .company h2 { font-size: clamp(30px, 3.4vw, 44px); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; }
+  .company .lede { margin-top: 18px; color: var(--graphite); max-width: 40ch; }
+  .details { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); }
+  .details dt, .details dd { padding-block: 18px; border-top: 1px solid var(--rule); }
+  .details dt { color: var(--steel); padding-right: 20px; }
+  .details dd { max-width: 54ch; }
+  .details dd p + p { margin-top: 8px; }
+  .policies { list-style: none; display: grid; gap: 6px; }
+  @media (max-width: 820px) {
+    .company .wrap { grid-template-columns: minmax(0, 1fr); }
+    .details { grid-template-columns: minmax(0, 1fr); }
+    .details dd { border-top: 0; padding-top: 0; }
+    .details dt { padding-bottom: 6px; }
+  }
+
+  /* ── footer ──────────────────────────────────────────────────── */
+  footer { border-top: 1px solid var(--rule); background: var(--sheet); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 26px 34px; font-size: 14px; color: var(--steel); }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="wordmark" href="/">KitchenTech</a>
+    <nav aria-label="Main">
+      <a href="#products" data-i18n="navProducts">Products</a>
+      <a href="#company" data-i18n="navCompany">Company</a>
+      <button class="lang" id="lang" type="button" aria-label="Switch language">RU</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap">
+      <h1 data-i18n="heroTitle">Software for people who make apps, and apps for everyone else.</h1>
+      <p data-i18n="heroLead">KitchenTech is an independent software studio. We build and run five products: two on the web and three on phones, all designed, developed and supported in-house.</p>
+    </div>
+  </section>
+
+  <section class="register" id="products" aria-label="Products">
+    <div class="wrap">
+
+      <div class="group">
+        <h2 data-i18n="groupWeb">On the web</h2>
+
+        <article class="product">
+          <img src="/img/asomap.png" alt="" width="64" height="64">
+          <div>
+            <h3><a href="https://asomap.com">ASOMap</a></h3>
+            <a class="link site" href="https://asomap.com">asomap.com</a>
+          </div>
+          <p class="what" data-i18n="asomapWhat">App store optimization for developers. Tracks keyword rankings and competitors across the App Store, Google Play and RuStore, scores your listing and builds store screenshots. Connects to Claude and other AI agents over MCP.</p>
+          <dl class="facts">
+            <div><dt data-i18n="factPlatform">Platform</dt><dd data-i18n="web">Web</dd></div>
+            <div><dt data-i18n="factPrice">Pricing</dt><dd data-i18n="asomapPrice">Free plan. Pro $29 a month, Team $99 a month.</dd></div>
+          </dl>
+        </article>
+
+        <article class="product">
+          <img src="/img/miracle.png" alt="" width="64" height="64">
+          <div>
+            <h3><a href="https://miracleboard.net">Miracle</a></h3>
+            <a class="link site" href="https://miracleboard.net">miracleboard.net</a>
+          </div>
+          <p class="what" data-i18n="miracleWhat">A marketplace for buying and selling used things: furniture, electronics, clothes and kids' things, with listings across several countries.</p>
+          <dl class="facts">
+            <div><dt data-i18n="factPlatform">Platform</dt><dd data-i18n="web">Web</dd></div>
+            <div><dt data-i18n="factPrice">Pricing</dt><dd data-i18n="miraclePrice">Free to list. Optional paid promotion for listings.</dd></div>
+          </dl>
+        </article>
+      </div>
+
+      <div class="group">
+        <h2 data-i18n="groupPhones">On phones</h2>
+
+        <article class="product">
+          <img src="/img/food.png" alt="" width="64" height="64">
+          <div>
+            <h3><a href="https://food-energy.kitchentech.work">Food Energy</a></h3>
+            <a class="link site" href="https://food-energy.kitchentech.work">food-energy.kitchentech.work</a>
+          </div>
+          <p class="what" data-i18n="foodWhat">A calorie counter. Photograph a meal or scan a barcode to get calories and macros, then follow your daily progress and weight. Works with Apple Health and Health Connect.</p>
+          <dl class="facts">
+            <div><dt data-i18n="factPlatform">Platform</dt><dd>iOS, Android, RuStore</dd></div>
+            <div><dt data-i18n="factPrice">Pricing</dt><dd data-i18n="appPrice">Free, with in-app purchases.</dd></div>
+          </dl>
+        </article>
+
+        <article class="product">
+          <img src="/img/langsy.png" alt="" width="64" height="64">
+          <div>
+            <h3><a href="https://langsy.kitchentech.work">Langsy</a></h3>
+            <a class="link site" href="https://langsy.kitchentech.work">langsy.kitchentech.work</a>
+          </div>
+          <p class="what" data-i18n="langsyWhat">A language tutor you talk to. Spoken conversations, pronunciation practice and listening exercises, all matched to your level.</p>
+          <dl class="facts">
+            <div><dt data-i18n="factPlatform">Platform</dt><dd>iOS, Android</dd></div>
+            <div><dt data-i18n="factPrice">Pricing</dt><dd data-i18n="appPrice">Free, with in-app purchases.</dd></div>
+          </dl>
+        </article>
+
+        <article class="product">
+          <img src="/img/notti.png" alt="" width="64" height="64">
+          <div>
+            <h3><a href="https://notti.kitchentech.work">Notti</a></h3>
+            <a class="link site" href="https://notti.kitchentech.work">notti.kitchentech.work</a>
+          </div>
+          <p class="what" data-i18n="nottiWhat">Shared notes for a household. Shopping lists and reminders sync between everyone you invite with a code. No ads.</p>
+          <dl class="facts">
+            <div><dt data-i18n="factPlatform">Platform</dt><dd data-i18n="nottiPlatform">Android. iOS is in development.</dd></div>
+            <div><dt data-i18n="factPrice">Pricing</dt><dd data-i18n="nottiPrice">Free.</dd></div>
+          </dl>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="company" id="company">
+    <div class="wrap">
+      <div>
+        <h2 data-i18n="companyTitle">The company</h2>
+        <p class="lede" data-i18n="companyLede">One studio runs every product on this page, from code and design to support and billing.</p>
+      </div>
+
+      <dl class="details">
+        <dt data-i18n="dOperator">Operator</dt>
+        <dd data-i18n="dOperatorVal">KitchenTech, operated by Sergei Mochalin as a sole trader.</dd>
+
+        <dt data-i18n="dContact">Contact</dt>
+        <dd>
+          <p><a class="link" href="mailto:support@kitchentech.work">support@kitchentech.work</a></p>
+          <p data-i18n-html="dContactAso">For ASOMap accounts and billing, write to <a class="link" href="mailto:support@asomap.com">support@asomap.com</a>.</p>
+        </dd>
+
+        <dt data-i18n="dPayments">Payments</dt>
+        <dd>
+          <p data-i18n="dPaymentsWeb">ASOMap subscriptions are billed through Stripe and appear on card statements as ASOMAP.COM. You can change or cancel a plan at any time from your ASOMap account.</p>
+          <p data-i18n="dPaymentsApps">Purchases in the mobile apps go through the App Store, Google Play or RuStore, under their refund rules.</p>
+        </dd>
+
+        <dt data-i18n="dPolicies">Policies</dt>
+        <dd>
+          <ul class="policies">
+            <li>ASOMap: <a class="link" href="https://asomap.com/privacy" data-i18n="privacy">Privacy</a>, <a class="link" href="https://asomap.com/terms" data-i18n="terms">Terms</a></li>
+            <li>Food Energy: <a class="link" href="https://food-energy.kitchentech.work/privacy" data-i18n="privacy">Privacy</a>, <a class="link" href="https://food-energy.kitchentech.work/terms" data-i18n="terms">Terms</a></li>
+            <li>Langsy: <a class="link" href="https://langsy.kitchentech.work/privacy.html" data-i18n="privacy">Privacy</a>, <a class="link" href="https://langsy.kitchentech.work/terms.html" data-i18n="terms">Terms</a></li>
+            <li>Notti: <a class="link" href="https://notti.kitchentech.work/privacy.html" data-i18n="privacy">Privacy</a>, <a class="link" href="https://notti.kitchentech.work/terms.html" data-i18n="terms">Terms</a></li>
+          </ul>
+        </dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-i18n="copyright">© 2026 KitchenTech</span>
+    <a class="link" href="mailto:support@kitchentech.work">support@kitchentech.work</a>
+  </div>
+</footer>
+
+<script>
+  const ru = {
+    navProducts: "Продукты",
+    navCompany: "Компания",
+    heroTitle: "Софт для тех, кто делает приложения, и приложения для всех остальных.",
+    heroLead: "KitchenTech — независимая студия разработки. Мы делаем и поддерживаем пять продуктов: два в вебе и три на телефонах. Дизайн, разработка и поддержка — своими силами.",
+    groupWeb: "В вебе",
+    groupPhones: "На телефонах",
+    factPlatform: "Платформа",
+    factPrice: "Цена",
+    web: "Веб",
+    asomapWhat: "Оптимизация приложений в сторах для разработчиков. Отслеживает позиции по ключевым словам и конкурентов в App Store, Google Play и RuStore, оценивает листинг и собирает скриншоты для стора. Подключается к Claude и другим AI-агентам по MCP.",
+    asomapPrice: "Бесплатный тариф. Pro — $29 в месяц, Team — $99 в месяц.",
+    miracleWhat: "Площадка для покупки и продажи вещей с рук: мебель, техника, одежда, детские вещи. Объявления из нескольких стран.",
+    miraclePrice: "Размещение бесплатно. Платное продвижение объявлений — по желанию.",
+    foodWhat: "Счётчик калорий. Сфотографируйте еду или отсканируйте штрихкод — получите калории и БЖУ, следите за прогрессом и весом. Работает с Apple Health и Health Connect.",
+    appPrice: "Бесплатно, есть встроенные покупки.",
+    langsyWhat: "Репетитор языков, с которым можно разговаривать. Диалоги голосом, тренировка произношения и аудирование под ваш уровень.",
+    nottiWhat: "Общие заметки для семьи. Списки покупок и напоминания синхронизируются у всех, кого вы пригласили по коду. Без рекламы.",
+    nottiPlatform: "Android. Версия для iOS в разработке.",
+    nottiPrice: "Бесплатно.",
+    companyTitle: "Компания",
+    companyLede: "Все продукты на этой странице делает одна студия: от кода и дизайна до поддержки и оплаты.",
+    dOperator: "Оператор",
+    dOperatorVal: "KitchenTech, индивидуальный предприниматель Сергей Мочалин.",
+    dContact: "Контакты",
+    dContactAso: "По аккаунтам и оплате ASOMap пишите на <a class=\"link\" href=\"mailto:support@asomap.com\">support@asomap.com</a>.",
+    dPayments: "Оплата",
+    dPaymentsWeb: "Подписки ASOMap оплачиваются через Stripe, в выписке по карте платёж называется ASOMAP.COM. Сменить или отменить тариф можно в любой момент в аккаунте ASOMap.",
+    dPaymentsApps: "Покупки в мобильных приложениях проходят через App Store, Google Play или RuStore по их правилам возврата.",
+    dPolicies: "Документы",
+    privacy: "Конфиденциальность",
+    terms: "Условия",
+    copyright: "© 2026 KitchenTech",
+  };
+
+  // English lives in the markup; remember it once so switching back restores it.
+  const nodes = [...document.querySelectorAll("[data-i18n], [data-i18n-html]")];
+  const en = new Map(nodes.map((el) => [el, el.innerHTML]));
+  const btn = document.getElementById("lang");
+
+  function apply(lang) {
+    document.documentElement.lang = lang;
+    for (const el of nodes) {
+      const key = el.dataset.i18n || el.dataset.i18nHtml;
+      if (lang === "ru" && ru[key]) {
+        if (el.dataset.i18nHtml) el.innerHTML = ru[key];
+        else el.textContent = ru[key];
+      } else {
+        el.innerHTML = en.get(el);
+      }
+    }
+    btn.textContent = lang === "ru" ? "EN" : "RU";
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+  }
+
+  let saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (e) {}
+  const initial = saved || ((navigator.language || "").toLowerCase().startsWith("ru") ? "ru" : "en");
+  if (initial === "ru") apply("ru");
+  btn.addEventListener("click", () => apply(document.documentElement.lang === "ru" ? "en" : "ru"));
+</script>
+</body>
+</html>
